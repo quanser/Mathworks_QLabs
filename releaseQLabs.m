@@ -33,9 +33,6 @@ function newVersion = releaseQLabs(releaseType, matlabReleaseEnd, repo_url)
         if numel(versionParts) == 2
             versionParts(3) = "0";
         end
-        if numel(versionParts) == 3
-            versionParts(4) = "0";
-        end
         
         switch lower(releaseType)
             case "major"
@@ -48,7 +45,9 @@ function newVersion = releaseQLabs(releaseType, matlabReleaseEnd, repo_url)
             case "patch"
                 versionParts(3) = string(str2double(versionParts(3)) + 1);
         end
-        versionParts(4) = string(str2double(versionParts(4)) + 1);
+        % MATLAB has changed toolbox version to only support maj.min.patch,
+        % so we'll remove any extra versioning numbers after that.
+        versionParts(4:end) = [];
         newVersion = join(versionParts,".");
 
         doc = xmlread(packagingProjectFile);
